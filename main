@@ -1,0 +1,14 @@
+from fastapi import FastAPI, UploadFile
+
+app = FastAPI()
+
+@app.get("/")
+def root():
+    return {"status": "API OK"}
+
+@app.post("/scan-card")
+async def scan_card(file: UploadFile):
+    return {
+        "card": "Dracaufeu ex",
+        "price": "49€"
+    }
